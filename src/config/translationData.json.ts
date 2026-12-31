@@ -61,6 +61,7 @@ export const textTranslations = {
 export const routeTranslations = {
   en: {
     aboutKey: "about",
+    capabilityKey: "capability-statement",
     categoryKey: "categories",
     categoryKey2: "categories/*",
     categoryKey3: "categories",
@@ -69,6 +70,7 @@ export const routeTranslations = {
   },
   es: {
     aboutKey: "sobre-nosotros",
+    capabilityKey: "declaracion-de-capacidades",
     categoryKey: "categories",
     categoryKey2: "categories/*",
     categoryKey3: "categories",

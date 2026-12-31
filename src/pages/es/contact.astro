@@ -6,6 +6,7 @@ import BaseLayout from "@layouts/BaseLayout.astro";
 
 // components
 import ContactForm from "@components/Forms/ContactForm.astro";
+import CapabilityStatementCallout from "@components/CapabilityStatement/CapabilityStatementCallout.astro";
 
 // utils
 import { getLocaleFromUrl } from "@js/localeUtils";
@@ -31,7 +32,11 @@ const siteData = getTranslatedData("siteData", currLocale);
         aplique.
       </p>
     </div>
+  </div>
 
+  <CapabilityStatementCallout compact />
+
+  <div class="site-container mx-auto overflow-x-clip">
     <div class="grid gap-8 lg:grid-cols-2">
       <div class="mb-12 lg:order-2">
         <ContactForm locale="es" />

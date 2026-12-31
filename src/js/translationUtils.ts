@@ -70,8 +70,9 @@ export function getLocalizedRoute(
 ): string {
   const isExternalLink = /^(https?:\/\/|mailto:|tel:|sms:)/i.test(baseRoute);
   const isId = baseRoute.startsWith("#");
-  if (isExternalLink || isId) {
-    // base route is either external link or ID
+  const isStaticFile = /\.[a-z0-9]{2,10}$/i.test(baseRoute.split(/[?#]/)[0] ?? "");
+  if (isExternalLink || isId || isStaticFile) {
+    // base route is either external link, ID, or a public file such as a PDF
     return baseRoute;
   }
 

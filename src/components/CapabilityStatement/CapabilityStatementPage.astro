@@ -1,0 +1,142 @@
+---
+import Badge from "@components/Badge/Badge.astro";
+import CapabilityStatementActions from "@components/CapabilityStatement/CapabilityStatementActions.astro";
+import {
+  CAPABILITY_STATEMENT_PDF_HREF,
+  capabilityStatementCopy,
+  capabilityStatementFacts,
+} from "@config/capabilityStatement";
+import { getLocaleFromUrl } from "@js/localeUtils";
+
+const currLocale = getLocaleFromUrl(Astro.url);
+const copy = capabilityStatementCopy[currLocale];
+
+const facts = [
+  { label: copy.facts.sam, value: capabilityStatementFacts.samStatus, emphasize: true },
+  { label: copy.facts.uei, value: capabilityStatementFacts.uei },
+  { label: copy.facts.cage, value: capabilityStatementFacts.cage },
+  { label: copy.facts.naics, value: capabilityStatementFacts.primaryNaics },
+  { label: copy.facts.size, value: capabilityStatementFacts.size },
+];
+---
+
+<section
+  class="site-container mx-auto mt-16 bg-[url('/assets/pattern-light-big.svg')] bg-center bg-no-repeat py-16 md:py-24 dark:bg-[url('/assets/pattern-dark-big.svg')]"
+>
+  <div class="mx-auto max-w-4xl text-center">
+    <Badge>{copy.badge}</Badge>
+    <h1 class="h1 mb-4">{copy.heading}</h1>
+    <p class="description mx-auto mb-3 max-w-3xl text-lg text-pretty md:text-xl">{copy.tagline}</p>
+    <p class="description mx-auto max-w-3xl text-pretty">{copy.lead}</p>
+    {
+      copy.pdfLanguageNote && (
+        <p class="description mx-auto mt-3 max-w-3xl text-sm text-pretty">{copy.pdfLanguageNote}</p>
+      )
+    }
+    <div class="mt-8 flex justify-center">
+      <CapabilityStatementActions viewLabel={copy.viewPdf} downloadLabel={copy.downloadPdf} />
+    </div>
+  </div>
+
+  <dl class="mx-auto mt-12 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-5">
+    {
+      facts.map((fact) => (
+        <div class="rounded-2xl border border-brand-botticelli/35 bg-white/80 px-4 py-4 text-left shadow-sm dark:bg-base-900/50">
+          <dt class="text-base-500 dark:text-base-400 text-xs font-semibold tracking-wide uppercase">
+            {fact.label}
+          </dt>
+          <dd
+            class:list={[
+              "mt-1 text-sm font-bold tracking-tight",
+              fact.emphasize ? "text-brand-bg dark:text-brand-green" : "text-base-900 dark:text-base-100",
+            ]}
+          >
+            {fact.value}
+          </dd>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<section class="site-container pb-16">
+  <div class="mb-4 flex flex-wrap items-end justify-between gap-3">
+    <h2 class="h3">{copy.previewHeading}</h2>
+    <p class="description max-w-xl text-sm">{copy.previewFallback}</p>
+  </div>
+  <div
+    class="overflow-hidden rounded-3xl border border-brand-botticelli/40 bg-white shadow-sm dark:border-brand-botticelli/20 dark:bg-base-900"
+  >
+    <iframe
+      src={CAPABILITY_STATEMENT_PDF_HREF}
+      title={copy.heading}
+      class="h-[min(85vh,64rem)] w-full bg-white"
+    ></iframe>
+  </div>
+</section>
+
+<section class="site-container pb-20">
+  <div class="grid gap-8 lg:grid-cols-2">
+    <div>
+      <h2 class="h3 mb-4">{copy.competenciesHeading}</h2>
+      <div class="grid gap-4">
+        {
+          copy.competencies.map((item) => (
+            <div class="rounded-2xl border border-brand-botticelli/35 p-5 dark:border-brand-botticelli/20">
+              <h3 class="text-base-900 dark:text-base-100 font-bold">{item.title}</h3>
+              <p class="description mt-2 text-sm">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="grid gap-6">
+      <div class="rounded-3xl bg-brand-bg p-6 text-white md:p-8">
+        <h2 class="text-xl font-bold tracking-tight">{copy.corporateHeading}</h2>
+        <p class="mt-3 font-semibold text-brand-cruise">{capabilityStatementFacts.legalName}</p>
+        <p class="mt-1 text-sm text-brand-botticelli">{capabilityStatementFacts.entity}</p>
+        <p class="text-sm text-brand-botticelli">{capabilityStatementFacts.location}</p>
+
+        <h3 class="mt-6 text-sm font-semibold tracking-wide text-brand-malibu uppercase">
+          {copy.naicsHeading}
+        </h3>
+        <ul class="mt-2 space-y-1 text-sm text-brand-botticelli">
+          {
+            capabilityStatementFacts.naics.map((item) => (
+              <li>
+                <span class="font-semibold text-white">{item.code}</span> {item.label}
+              </li>
+            ))
+          }
+        </ul>
+
+        <h3 class="mt-6 text-sm font-semibold tracking-wide text-brand-malibu uppercase">
+          {copy.engageHeading}
+        </h3>
+        <ul class="mt-2 space-y-1 text-sm text-brand-botticelli">
+          {capabilityStatementFacts.engagement.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="rounded-3xl border border-brand-botticelli/35 p-6 dark:border-brand-botticelli/20">
+        <p class="text-base-900 dark:text-base-100 font-bold">{capabilityStatementFacts.contact.name}</p>
+        <p class="description mt-1 text-sm">{capabilityStatementFacts.contact.title}</p>
+        <div class="mt-4 flex flex-col gap-1 text-sm font-semibold">
+          <a
+            class="text-brand-malibu hover:text-brand-green transition"
+            href={`tel:${capabilityStatementFacts.contact.phone.replace(/\D/g, "")}`}
+          >
+            {capabilityStatementFacts.contact.phone}
+          </a>
+          <a
+            class="text-brand-malibu hover:text-brand-green transition"
+            href={`mailto:${capabilityStatementFacts.contact.email}`}
+          >
+            {capabilityStatementFacts.contact.email}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

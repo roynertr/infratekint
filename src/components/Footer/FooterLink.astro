@@ -2,10 +2,11 @@
 interface Props {
   href: string;
   newTab?: boolean; // defaults to false
+  download?: string | boolean;
   rest?: Partial<HTMLAnchorElement>; // catch-all for any additional parameters, such as "aria-label"
 }
 
-const { href, newTab = false, ...rest } = Astro.props as Props;
+const { href, newTab = false, download, ...rest } = Astro.props as Props;
 ---
 
 <a
@@ -13,6 +14,7 @@ const { href, newTab = false, ...rest } = Astro.props as Props;
   class="text-base-500 hover:text-base-600 dark:text-base-400 dark:hover:text-base-300 px-4 py-2 transition"
   target={newTab ? "_blank" : undefined}
   rel={newTab ? "noopener noreferrer" : undefined}
+  download={download ? download : undefined}
   {...rest}
 >
   <slot />

@@ -1,0 +1,87 @@
+---
+import Badge from "@components/Badge/Badge.astro";
+import CapabilityStatementActions from "@components/CapabilityStatement/CapabilityStatementActions.astro";
+import {
+  CAPABILITY_STATEMENT_ROUTE,
+  capabilityStatementCopy,
+  capabilityStatementFacts,
+} from "@config/capabilityStatement";
+import { getLocaleFromUrl } from "@js/localeUtils";
+import { getLocalizedRoute } from "@js/translationUtils";
+
+interface Props {
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const currLocale = getLocaleFromUrl(Astro.url);
+const copy = capabilityStatementCopy[currLocale];
+const pageHref = getLocalizedRoute(currLocale, CAPABILITY_STATEMENT_ROUTE);
+
+const facts = [
+  { label: copy.facts.sam, value: capabilityStatementFacts.samStatus, emphasize: true },
+  { label: copy.facts.uei, value: capabilityStatementFacts.uei },
+  { label: copy.facts.cage, value: capabilityStatementFacts.cage },
+  { label: copy.facts.naics, value: capabilityStatementFacts.primaryNaics },
+  { label: copy.facts.size, value: capabilityStatementFacts.size },
+];
+---
+
+<section
+  id="capability-statement"
+  class:list={[compact ? "py-8" : "py-12 md:py-16"]}
+  aria-labelledby="capability-statement-heading"
+>
+  <div class="site-container">
+    <div
+      class="rounded-3xl border border-brand-botticelli/40 bg-white/80 p-6 shadow-sm shadow-brand-bg/5 md:p-8 dark:border-brand-botticelli/20 dark:bg-base-900/50"
+    >
+      <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+        <div class="max-w-3xl">
+          <Badge>{copy.badge}</Badge>
+          <h2 id="capability-statement-heading" class="h3 mt-1">
+            {copy.calloutHeading}
+          </h2>
+          <p class="description mt-3 text-pretty">{copy.calloutLead}</p>
+          {
+            copy.pdfLanguageNote && (
+              <p class="description mt-2 text-sm text-pretty">{copy.pdfLanguageNote}</p>
+            )
+          }
+
+          <dl class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+            {
+              facts.map((fact) => (
+                <div class="rounded-2xl border border-brand-botticelli/35 bg-brand-bg/[0.03] px-4 py-3 dark:bg-brand-malibu/5">
+                  <dt class="text-base-500 dark:text-base-400 text-xs font-semibold tracking-wide uppercase">
+                    {fact.label}
+                  </dt>
+                  <dd
+                    class:list={[
+                      "mt-1 text-sm font-bold tracking-tight",
+                      fact.emphasize
+                        ? "text-brand-bg dark:text-brand-green"
+                        : "text-base-900 dark:text-base-100",
+                    ]}
+                  >
+                    {fact.value}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+
+        <div class="flex shrink-0 flex-col gap-3 lg:items-end">
+          <CapabilityStatementActions viewLabel={copy.viewPdf} downloadLabel={copy.downloadPdf} />
+          <a
+            href={pageHref}
+            class="text-brand-malibu hover:text-brand-green text-sm font-semibold transition"
+          >
+            {copy.openPage}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
