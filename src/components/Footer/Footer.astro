@@ -5,10 +5,18 @@ import SiteLogo from "@components/SiteLogo/SiteLogo.astro";
 // utils
 import { getLocaleFromUrl } from "@js/localeUtils";
 import { getTranslatedData, getLocalizedRoute } from "@js/translationUtils";
+import {
+  CAPABILITY_STATEMENT_PDF_FILENAME,
+  CAPABILITY_STATEMENT_PDF_HREF,
+  CAPABILITY_STATEMENT_ROUTE,
+  capabilityStatementCopy,
+} from "@config/capabilityStatement";
+
 
 // data
 const currLocale = getLocaleFromUrl(Astro.url);
 const siteData = getTranslatedData("siteData", currLocale);
+const capabilityCopy = capabilityStatementCopy[currLocale];
 
 const today = new Date();
 ---
@@ -20,6 +28,12 @@ const today = new Date();
       <div class="flex flex-wrap gap-x-4">
         <FooterLink href={getLocalizedRoute(currLocale, "/about")}>
           {currLocale === "es" ? "Nosotros" : "About"}
+        </FooterLink>
+        <FooterLink href={getLocalizedRoute(currLocale, CAPABILITY_STATEMENT_ROUTE)}>
+          {capabilityCopy.footer}
+        </FooterLink>
+        <FooterLink href={CAPABILITY_STATEMENT_PDF_HREF} download={CAPABILITY_STATEMENT_PDF_FILENAME}>
+          {capabilityCopy.downloadPdf}
         </FooterLink>
         <FooterLink href={getLocalizedRoute(currLocale, "/portfolio")}>
           {currLocale === "es" ? "Portafolio" : "Portfolio"}

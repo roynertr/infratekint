@@ -1,0 +1,15 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+import CapabilityStatementPage from "@components/CapabilityStatement/CapabilityStatementPage.astro";
+import { capabilityStatementCopy } from "@config/capabilityStatement";
+import { getLocaleFromUrl } from "@js/localeUtils";
+
+export const prerender = true;
+
+const currLocale = getLocaleFromUrl(Astro.url);
+const copy = capabilityStatementCopy[currLocale];
+---
+
+<BaseLayout title={copy.pageTitle} description={copy.pageDescription}>
+  <CapabilityStatementPage />
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import Button from "@components/Button/Button.astro";
+import {
+  CAPABILITY_STATEMENT_PDF_FILENAME,
+  CAPABILITY_STATEMENT_PDF_HREF,
+} from "@config/capabilityStatement";
+
+interface Props {
+  viewLabel: string;
+  downloadLabel: string;
+  class?: string;
+}
+
+const { viewLabel, downloadLabel, class: className } = Astro.props;
+---
+
+<div class:list={["flex flex-wrap gap-3", className]}>
+  <Button
+    variant="primary"
+    href={CAPABILITY_STATEMENT_PDF_HREF}
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {viewLabel}
+  </Button>
+  <Button
+    variant="outline"
+    href={CAPABILITY_STATEMENT_PDF_HREF}
+    download={CAPABILITY_STATEMENT_PDF_FILENAME}
+  >
+    {downloadLabel}
+  </Button>
+</div>

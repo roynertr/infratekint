@@ -7,6 +7,7 @@ import { type navItem } from "../types/configDataTypes";
 const navConfig: navItem[] = [
   { text: "Home", link: "/" },
   { text: "About", link: "/about" },
+  { text: "Capability", link: "/capability-statement" },
   {
     text: "Services",
     dropdown: [
